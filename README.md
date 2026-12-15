@@ -4,7 +4,7 @@ A PyTorch project that hides an invisible watermark in an image and uses it to f
 
 It builds on [Zhao et al. (2024)](https://www.sciencedirect.com/science/article/pii/S0925231224003643) and adds three things: a wider set of simulated attacks, channel selection in the decoder, and particle swarm optimisation (PSO) of the training parameters.
 
-[![Open the baseline in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ayanakumar09/Deep-Semi-Fragile-Watermarking-with-Multi-Tamper-Detection-and-Metaheuristic-Optimization/blob/main/notebooks/baseline_colab.ipynb)
+[![Open the baseline in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ayanakumar09/semi-fragile-watermarking/blob/main/notebooks/baseline_colab.ipynb)
 
 ## How it works
 
@@ -28,8 +28,8 @@ It builds on [Zhao et al. (2024)](https://www.sciencedirect.com/science/article/
 Requires Python 3.10 or later. A GPU is recommended for training.
 
 ```bash
-git clone https://github.com/ayanakumar09/Deep-Semi-Fragile-Watermarking-with-Multi-Tamper-Detection-and-Metaheuristic-Optimization.git watermarking
-cd watermarking
+git clone https://github.com/ayanakumar09/semi-fragile-watermarking.git
+cd semi-fragile-watermarking
 pip install -e ".[data,dev]"
 pytest
 ```
