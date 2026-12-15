@@ -8,24 +8,12 @@ It builds on [Zhao et al. (2024)](https://www.sciencedirect.com/science/article/
 
 ## How it works
 
-```mermaid
-flowchart LR
-    S[Secret image] --> H[Hiding network<br/>U-Net]
-    H -->|α × residual| P((+))
-    C[Cover image] --> P
-    P --> K[Container image]
-    K --> A[Simulated attacks]
-    A --> R[Revealing network<br/>residual CNN]
-    R --> D[Compare with<br/>original secret]
-    D --> M[Tamper mask]
-```
+![Architecture: the secret image passes through the hiding network, is added to the cover, attacked, and recovered by the revealing network](docs/images/architecture.png)
 
 1. The **hiding network** turns a secret image into a faint residual, which is added to the cover: `container = clamp(cover + α · residual, 0, 1)`.
 2. The **attack module** edits the container during training.
 3. The **revealing network** recovers the secret. Where the container was altered, recovery should fail.
 4. Pixels where the recovered and original secrets differ by more than a threshold form the **tamper mask**.
-
-The original project diagram is in [docs/images/architecture.png](docs/images/architecture.png).
 
 ## What we added to the base method
 
